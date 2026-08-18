@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Luisa Olivares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #2b2b2b;
+      --gris-texto: #e6e6e6;
+      --rosa-oscuro: #c2185b;
+      --rosa-neon: #ff2a9d;
+      --rosa-suave: #ff80c0;
+    }
+
+    body {
+      background-color: var(--fondo);
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    h1, .titulo {
+      font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+      color: var(--rosa-neon);
+      text-shadow: 0 0 10px var(--rosa-neon), 0 0 20px var(--rosa-neon);
+    }
+
+    .contenedor {
+      display: flex;
+      justify-content: center;
+      border: 2px solid var(--rosa-oscuro);
+      box-shadow: 0 0 15px rgba(194, 24, 91, 0.4);
+      background: #333333;
+    }
+
+    .titulo {
+      color: var(--rosa-neon);
+    }
+
+    .Contenedor_principal {
+      display: flex;
+      border: 2px solid var(--rosa-oscuro);
+      box-shadow: 0 0 15px rgba(194, 24, 91, 0.4);
+      margin: 10px;
+      background: #333333;
+    }
+
+    .Contenedor_imagen {
+      display: flex;
+      border: 2px solid var(--rosa-oscuro);
+      margin: 10px;
+    }
+
+    .Contenedor_imagen img {
+      max-width: 200px;
+      height: auto;
+    }
+
+    .contenedor_parrafo {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--rosa-oscuro);
+      margin: 10px;
+      width: 70%;
+    }
+
+    .p-nombre {
+      color: var(--rosa-neon);
+      font-size: 40px;
+      text-align: center;
+      font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+      text-shadow: 0 0 12px var(--rosa-neon), 0 0 24px var(--rosa-neon);
+    }
+
+    .parrafo {
+      color: var(--gris-texto);
+      margin-left: 50px;
+      margin-right: 50px;
+    }
+
+    .botones_1 {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .boton_1 {
+      display: inline-block;
+      padding: 10px 20px;
+      color: var(--rosa-neon);
+      background: transparent;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 0 8px rgba(255,42,157,0.6), inset 0 0 10px rgba(255,42,157,0.15);
+      margin: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(255,42,157,0.4);
+      font-size: 16px;
+    }
+
+    .boton_1:hover {
+      background: rgba(255,42,157,0.15);
+    }
+
+    .Horario {
+      color: var(--gris-texto);
+      text-align: center;
+      border: 2px solid var(--rosa-oscuro);
+      box-shadow: 0 0 15px rgba(194, 24, 91, 0.4);
+      margin: 20px;
+      padding: 20px;
+    }
+
+    .h-titulo {
+      color: var(--rosa-neon);
+      text-shadow: 0 0 10px var(--rosa-neon), 0 0 20px var(--rosa-neon);
+    }
+
+    .img-rosado {
+      display: block;
+      width: 100%;
+      max-width: 700px;
+      height: auto;
+      margin: 15px auto;
+      border-radius: 12px;
+      border: 2px solid var(--rosa-oscuro);
+    }
+
+    .tabla {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--rosa-oscuro);
+      margin-top: 15px;
+    }
+
+    .tabla th,
+    .tabla td {
+      border: 1px solid var(--rosa-oscuro);
+      padding: 8px;
+      text-align: center;
+      color: var(--gris-texto);
+    }
+
+    .tabla th {
+      background-color: rgba(194, 24, 91, 0.35);
+      color: var(--rosa-neon);
+      font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+      font-size: 18px;
+    }
+
+    .modo-hacker th {
+      background-color: var(--rosa-neon) !important;
+      color: #2b2b2b !important;
+    }
+
+    .modo-hacker td {
+      background-color: var(--rosa-oscuro) !important;
+      color: #fff !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <h1 class="titulo">Portafolio</h1>
+    </div>
+  </header>
+
+  <br>
+
+  <div class="Contenedor_principal">
+    <div class="Contenedor_imagen">
+      <img src="hello-kitty-did-you-know-1.jpg" alt="Luisa">
+    </div>
+
+    <div class="contenedor_parrafo">
+      <h1 class="p-nombre">Luisa Fernanda Olivares Rincón</h1>
+      <p class="parrafo">Hola soy Luisa estudiante del Liceo Santa Bernardita, me gusta pintar, escuchar musica. Mis cantantes favoritos son Rauw Alejandro y Omar Courtz. Mi color favorito es el rosado.</p>
+
+      <div class="botones_1">
+        <button class="boton_1" id="btn-toggle">Botón 1</button>
+        <button class="boton_1" id="btn-color">Botón 2</button>
+        <a href="Registro.html"><button class="boton_1">Botón 3</button></a>
+      </div>
+
+      <div id="Horario" class="Horario">
+        <h1 class="h-titulo">Horario</h1>
+
+        <img class="img-rosado" src="rosado.svg" alt="Diseño rosado del horario">
+
+        <table class="tabla" id="tabla-clases">
+          <tr>
+            <th>Día 1</th>
+            <th>Día 2</th>
+            <th>Día 3</th>
+            <th>Día 4</th>
+            <th>Día 5</th>
+            <th>Día 6</th>
+            <th>Día 7</th>
+          </tr>
+          <tr>
+            <td>Biología</td>
+            <td>Edu. Física</td>
+            <td>Español</td>
+            <td>Francés</td>
+            <td>Biología</td>
+            <td>Edu. Física</td>
+            <td>Inglés</td>
+          </tr>
+          <tr>
+            <td>Matemáticas</td>
+            <td>Sociales</td>
+            <td>Sociales</td>
+            <td>Español</td>
+            <td>Matemáticas</td>
+            <td>Inglés</td>
+            <td>Sociales</td>
+          </tr>
+          <tr>
+            <td>Descanso</td>
+            <td>Descanso</td>
+            <td>Descanso</td>
+            <td>Descanso</td>
+            <td>Descanso</td>
+            <td>Descanso</td>
+            <td>Descanso</td>
+          </tr>
+          <tr>
+            <td>Español</td>
+            <td>Filosofía</td>
+            <td>Matemáticas</td>
+            <td>Informática</td>
+            <td>Inglés</td>
+            <td>Francés</td>
+            <td>Informática</td>
+          </tr>
+          <tr>
+            <td>Sociales</td>
+            <td>Matemáticas</td>
+            <td>Física</td>
+            <td>Inglés</td>
+            <td>Sociales</td>
+            <td>Matemáticas</td>
+            <td>Química</td>
+          </tr>
+          <tr>
+            <td>Francés</td>
+            <td>SKILLS</td>
+            <td>Danzas</td>
+            <td>Ética</td>
+            <td>Dibujo</td>
+            <td>Sociales</td>
+            <td>Biología</td>
+          </tr>
+          <tr>
+            <td>Cátedra</td>
+            <td>Español</td>
+            <td>PILEO</td>
+            <td>Dibujo</td>
+            <td>PILEO</td>
+            <td>Español</td>
+            <td>Inglés</td>
+          </tr>
+          <tr>
+            <td>Inglés</td>
+            <td>Inglés</td>
+            <td>Biología</td>
+            <td>Matemáticas</td>
+            <td>Danzas</td>
+            <td>Informática</td>
+            <td>Matemáticas</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const horario = document.getElementById("Horario");
+    const btn = document.getElementById("btn-toggle");
+    horario.style.display = "none";
+
+    btn.addEventListener("click", () => {
+      horario.style.display =
+        horario.style.display === "none" ? "block" : "none";
+    });
+
+    const botonColor = document.getElementById("btn-color");
+    const miTabla = document.getElementById("tabla-clases");
+
+    botonColor.addEventListener("click", () => {
+      miTabla.classList.toggle("modo-hacker");
+    });
+  </script>
+</body>
+</html>
