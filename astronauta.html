@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astronauta vs Aliens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #ffe4f0;
+      --gris-texto: #5a1a3a;
+      --rosa-oscuro: #c2185b;
+      --rosa-neon: #ff2a9d;
+    }
+
+    body {
+      background-color: var(--fondo);
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--gris-texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90px 90px at 8% 15%, rgba(194,24,91,0.4) 0%, transparent 100%),
+        radial-gradient(ellipse 60px 60px at 92% 80%, rgba(255,42,157,0.3) 0%, transparent 100%),
+        radial-gradient(ellipse 110px 110px at 50% 40%, rgba(194,24,91,0.15) 0%, transparent 100%),
+        radial-gradient(ellipse 70px 70px at 80% 20%, rgba(255,128,192,0.35) 0%, transparent 100%),
+        radial-gradient(ellipse 50px 50px at 20% 75%, rgba(194,24,91,0.3) 0%, transparent 100%),
+        radial-gradient(ellipse 80px 80px at 70% 90%, rgba(255,42,157,0.2) 0%, transparent 100%),
+        radial-gradient(ellipse 45px 45px at 5% 55%, rgba(255,128,192,0.35) 0%, transparent 100%),
+        radial-gradient(ellipse 55px 55px at 95% 40%, rgba(194,24,91,0.28) 0%, transparent 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 100%; height: 100%;
+      top: 0; left: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle 8px at 28% 32%, rgba(194,24,91,0.45) 50%, transparent 51%),
+        radial-gradient(circle 6px at 72% 58%, rgba(255,42,157,0.35) 50%, transparent 51%),
+        radial-gradient(circle 10px at 12% 82%, rgba(194,24,91,0.4) 50%, transparent 51%),
+        radial-gradient(circle 5px at 88% 12%, rgba(255,128,192,0.45) 50%, transparent 51%),
+        radial-gradient(circle 7px at 55% 88%, rgba(194,24,91,0.35) 50%, transparent 51%),
+        radial-gradient(circle 4px at 42% 48%, rgba(255,42,157,0.4) 50%, transparent 51%);
+    }
+
+    @keyframes gradiente {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+      background: linear-gradient(90deg, #ff2a9d, #c2185b, #ff80c0, #ff2a9d);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradiente 4s ease infinite;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      width: 800px;
+      max-width: 100%;
+      margin-bottom: 10px;
+      font-size: 20px;
+      border: 1px solid var(--rosa-neon);
+      padding: 10px;
+      border-radius: 6px;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 10px rgba(255, 42, 157, 0.3);
+      color: var(--gris-texto);
+      position: relative;
+      z-index: 1;
+    }
+
+    canvas {
+      border: 2px solid var(--rosa-neon);
+      box-shadow: 0 0 20px rgba(255, 42, 157, 0.4), 0 0 40px rgba(255, 42, 157, 0.2);
+      background-color: #1f1f2b;
+      max-width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .boton_1 {
+      display: inline-block;
+      padding: 10px 20px;
+      color: var(--rosa-neon);
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(255,42,157,0.5), 0 0 20px rgba(255,42,157,0.2);
+      margin: 15px;
+      cursor: pointer;
+      border: 1px solid var(--rosa-neon);
+      font-size: 16px;
+    }
+
+    .boton_1:hover {
+      background: rgba(255,42,157,0.2);
+      box-shadow: 0 0 15px rgba(255,42,157,0.7), 0 0 30px rgba(255,42,157,0.3);
+    }
+
+    .instrucciones {
+      font-size: 14px;
+      opacity: 0.8;
+      margin: 5px 0;
+      color: var(--gris-texto);
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Astronauta vs Aliens</h1>
+
+  <div class="hud">
+    <span>Vidas: <span id="vidas">3</span></span>
+    <span>Nivel: <span id="nivel">1</span></span>
+    <span>Puntos: <span id="puntos">0</span></span>
+  </div>
+
+  <canvas id="juego" width="800" height="500"></canvas>
+
+  <p class="instrucciones">Flechas ◀ ▶ (o A y D) para moverte · Espacio para disparar</p>
+
+  <div>
+    <button class="boton_1" id="btn-inicio">Iniciar juego</button>
+    <a href="menu.html"><button class="boton_1">Volver al menú</button></a>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("juego");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const hudVidas = document.getElementById("vidas");
+    const hudNivel = document.getElementById("nivel");
+    const hudPuntos = document.getElementById("puntos");
+    const btnInicio = document.getElementById("btn-inicio");
+
+    let vidas = 3;
+    let nivel = 1;
+    let puntos = 0;
+    let destruidos = 0;
+    let corriendo = false;
+    let gameOver = false;
+    let pausaNivel = false;
+    let timerNivel = 0;
+    let spawnTimer = 0;
+
+    const astronauta = {
+      x: W / 2 - 25,
+      y: H - 70,
+      w: 50,
+      h: 50,
+      velocidad: 3
+    };
+
+    const balas = [];
+    const aliens = [];
+    const teclas = {};
+
+    const aliensNecesarios = () => 8 + nivel * 2;
+
+    document.addEventListener("keydown", (e) => {
+      teclas[e.code] = true;
+      if (e.code === "Space" && !e.repeat) disparar();
+    });
+
+    document.addEventListener("keyup", (e) => {
+      teclas[e.code] = false;
+    });
+
+    function disparar() {
+      if (!corriendo || gameOver || pausaNivel) return;
+      if (balas.length < 3) {
+        balas.push({
+          x: astronauta.x + astronauta.w / 2 - 2,
+          y: astronauta.y,
+          w: 4,
+          h: 15
+        });
+      }
+    }
+
+    function crearAlien() {
+      const tamaños = [35, 30, 40];
+      const t = tamaños[Math.floor(Math.random() * tamaños.length)];
+      aliens.push({
+        x: Math.random() * (W - t),
+        y: -t,
+        w: t,
+        h: t,
+        velocidad: 0.5 + nivel * 0.3 + Math.random() * 0.4,
+        dirX: Math.random() < 0.5 ? -1 : 1
+      });
+    }
+
+    function perderVida() {
+      vidas--;
+      actualizarHUD();
+      if (vidas <= 0) {
+        vidas = 0;
+        gameOver = true;
+        corriendo = false;
+      }
+    }
+
+    function actualizarHUD() {
+      hudVidas.textContent = vidas;
+      hudNivel.textContent = nivel;
+      hudPuntos.textContent = puntos;
+    }
+
+    function actualizar() {
+      if (!corriendo) return;
+
+      if (pausaNivel) {
+        timerNivel--;
+        if (timerNivel <= 0) {
+          pausaNivel = false;
+          nivel++;
+          destruidos = 0;
+          aliens.length = 0;
+          balas.length = 0;
+          spawnTimer = 0;
+          actualizarHUD();
+        }
+        return;
+      }
+
+      if (teclas["ArrowLeft"] || teclas["KeyA"]) astronauta.x -= astronauta.velocidad;
+      if (teclas["ArrowRight"] || teclas["KeyD"]) astronauta.x += astronauta.velocidad;
+      astronauta.x = Math.max(0, Math.min(W - astronauta.w, astronauta.x));
+
+      for (let i = balas.length - 1; i >= 0; i--) {
+        balas[i].y -= 4;
+        if (balas[i].y < 0) balas.splice(i, 1);
+      }
+
+      for (let i = aliens.length - 1; i >= 0; i--) {
+        const a = aliens[i];
+        a.y += a.velocidad;
+        a.x += a.dirX * (0.25 + nivel * 0.1);
+        if (a.x < 0 || a.x > W - a.w) a.dirX *= -1;
+        if (a.y > H - a.h) {
+          aliens.splice(i, 1);
+          perderVida();
+          if (!corriendo) return;
+        }
+      }
+
+      for (let i = balas.length - 1; i >= 0; i--) {
+        const b = balas[i];
+        let impactada = false;
+        for (let j = aliens.length - 1; j >= 0; j--) {
+          const a = aliens[j];
+          if (b.x < a.x + a.w && b.x + b.w > a.x && b.y < a.y + a.h && b.y + b.h > a.y) {
+            aliens.splice(j, 1);
+            impactada = true;
+            puntos += 10;
+            destruidos++;
+            break;
+          }
+        }
+        if (impactada) balas.splice(i, 1);
+        actualizarHUD();
+      }
+
+      spawnTimer++;
+      const intervaloSpawn = Math.max(45, 95 - nivel * 6);
+      if (spawnTimer > intervaloSpawn && aliens.length < 12) {
+        crearAlien();
+        spawnTimer = 0;
+      }
+
+      if (destruidos >= aliensNecesarios() && aliens.length === 0) {
+        pausaNivel = true;
+        timerNivel = 120;
+      }
+    }
+
+    function dibujar() {
+      ctx.fillStyle = "#1f1f2b";
+      ctx.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < 80; i++) {
+        const sx = (i * 97) % W;
+        const sy = (i * 53) % H;
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      ctx.font = "48px Segoe UI Emoji, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+
+      for (const b of balas) {
+        ctx.fillStyle = "#ff2a9d";
+        ctx.shadowColor = "#ff2a9d";
+        ctx.shadowBlur = 8;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.shadowBlur = 0;
+      }
+
+      ctx.font = "40px Segoe UI Emoji, sans-serif";
+      for (const a of aliens) {
+        ctx.fillText("👾", a.x + a.w / 2, a.y + a.h - 5);
+      }
+
+      ctx.font = "48px Segoe UI Emoji, sans-serif";
+      ctx.fillText("🧑‍🚀", astronauta.x + astronauta.w / 2, astronauta.y + astronauta.h - 8);
+
+      if (!corriendo && !gameOver) {
+        ctx.fillStyle = "#fff";
+        ctx.font = "34px Arial, sans-serif";
+        ctx.fillText("¡Derriba a los aliens!", W / 2, H / 2 - 20);
+        ctx.font = "20px Arial, sans-serif";
+        ctx.fillText("Pulsa Iniciar juego para comenzar", W / 2, H / 2 + 20);
+      }
+
+      if (pausaNivel) {
+        ctx.fillStyle = "#fff";
+        ctx.font = "32px Arial, sans-serif";
+        ctx.fillText("¡Nivel " + nivel + " superado!", W / 2, H / 2);
+        ctx.font = "18px Arial, sans-serif";
+        ctx.fillText("Prepárate para el nivel " + (nivel + 1) + "...", W / 2, H / 2 + 30);
+      }
+
+      if (gameOver) {
+        ctx.fillStyle = "rgba(0,0,0,0.75)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#ff4fa8";
+        ctx.font = "40px Arial, sans-serif";
+        ctx.fillText("¡GAME OVER!", W / 2, H / 2 - 10);
+        ctx.fillStyle = "#fff";
+        ctx.font = "20px Arial, sans-serif";
+        ctx.fillText("Llegaste al nivel " + nivel + " con " + puntos + " puntos", W / 2, H / 2 + 25);
+        ctx.fillText("Pulsa Reiniciar para jugar de nuevo", W / 2, H / 2 + 55);
+      }
+    }
+
+    function iniciar() {
+      vidas = 3;
+      nivel = 1;
+      puntos = 0;
+      destruidos = 0;
+      aliens.length = 0;
+      balas.length = 0;
+      spawnTimer = 0;
+      pausaNivel = false;
+      gameOver = false;
+      astronauta.x = W / 2 - 25;
+      actualizarHUD();
+      corriendo = true;
+    }
+
+    btnInicio.addEventListener("click", () => {
+      iniciar();
+      btnInicio.textContent = "Reiniciar";
+    });
+
+    function bucle() {
+      actualizar();
+      dibujar();
+      requestAnimationFrame(bucle);
+    }
+
+    bucle();
+  </script>
+</body>
+</html>

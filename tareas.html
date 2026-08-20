@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas - Luisa Olivares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #2b2b2b;
+      --gris-texto: #e6e6e6;
+      --rosa-oscuro: #c2185b;
+      --rosa-neon: #ff2a9d;
+    }
+
+    body {
+      background-color: var(--fondo);
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--gris-texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .contenedor {
+      text-align: center;
+      border: 2px solid var(--rosa-oscuro);
+      box-shadow: 0 0 20px rgba(194, 24, 91, 0.5);
+      padding: 40px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      box-sizing: border-box;
+      background: #333333;
+    }
+
+    h1 {
+      font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+    }
+
+    .titulo {
+      color: var(--rosa-neon);
+      text-shadow: 0 0 12px var(--rosa-neon), 0 0 24px var(--rosa-neon);
+      margin-top: 0;
+    }
+
+    .nueva-tarea {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      box-sizing: border-box;
+      border-radius: 6px;
+      border: 1px solid var(--rosa-oscuro);
+      background: transparent;
+      color: var(--gris-texto);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(230, 230, 230, 0.5);
+    }
+
+    .boton_1 {
+      display: inline-block;
+      padding: 10px 20px;
+      color: var(--rosa-neon);
+      background: transparent;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 0 8px rgba(255,42,157,0.6), inset 0 0 10px rgba(255,42,157,0.15);
+      margin: 15px 5px;
+      cursor: pointer;
+      border: 1px solid rgba(255,42,157,0.4);
+      font-size: 16px;
+    }
+
+    .boton_1:hover {
+      background: rgba(255,42,157,0.15);
+    }
+
+    ul#tareas {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    ul#tareas li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--rosa-oscuro);
+      border-radius: 6px;
+    }
+
+    ul#tareas li.completada .texto {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    ul#tareas li .texto {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    ul#tareas li button {
+      background: transparent;
+      border: none;
+      color: var(--rosa-neon);
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1 class="titulo">Lista de Tareas</h1>
+    <p>Agrega tus tareas y haz clic sobre ellas para tacharlas cuando las cumplas.</p>
+
+    <div class="nueva-tarea">
+      <input type="text" id="nueva-tarea" placeholder="Escribe una tarea...">
+      <button class="boton_1" id="btn-agregar">Agregar</button>
+    </div>
+
+    <ul id="tareas"></ul>
+
+    <div>
+      <a href="menu.html"><button class="boton_1">Volver al menú</button></a>
+    </div>
+  </div>
+
+  <script>
+    const inputTarea = document.getElementById("nueva-tarea");
+    const btnAgregar = document.getElementById("btn-agregar");
+    const lista = document.getElementById("tareas");
+
+    let tareas = [];
+    try {
+      tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+    } catch (e) {
+      tareas = [];
+    }
+
+    function guardar() {
+      localStorage.setItem("tareas", JSON.stringify(tareas));
+    }
+
+    function agregarTarea(texto) {
+      if (!texto.trim()) return;
+      tareas.push({ texto: texto.trim(), completada: false });
+      guardar();
+      renderizar();
+      inputTarea.value = "";
+    }
+
+    function renderizar() {
+      lista.innerHTML = "";
+
+      tareas.forEach((tarea, indice) => {
+        const li = document.createElement("li");
+        if (tarea.completada) li.classList.add("completada");
+
+        const texto = document.createElement("span");
+        texto.className = "texto";
+        texto.textContent = tarea.texto;
+        texto.addEventListener("click", () => {
+          tarea.completada = !tarea.completada;
+          guardar();
+          renderizar();
+        });
+
+        const eliminar = document.createElement("button");
+        eliminar.textContent = "✖";
+        eliminar.title = "Eliminar tarea";
+        eliminar.addEventListener("click", () => {
+          tareas.splice(indice, 1);
+          guardar();
+          renderizar();
+        });
+
+        li.appendChild(texto);
+        li.appendChild(eliminar);
+        lista.appendChild(li);
+      });
+    }
+
+    btnAgregar.addEventListener("click", () => {
+      agregarTarea(inputTarea.value);
+    });
+
+    inputTarea.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") agregarTarea(inputTarea.value);
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>
